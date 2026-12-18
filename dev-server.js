@@ -1,7 +1,7 @@
 /* =========================================================
    Servidor local de desenvolvimento.
    Em produção o site roda na Vercel (estático + api/).
-   Rodar: node server.js  →  http://localhost:3000
+   Rodar: node dev-server.js  →  http://localhost:3000
    ========================================================= */
 
 "use strict";
@@ -37,6 +37,7 @@ const BLOCKED_ROOT = new Set([
   ".env.example",
   ".git",
   ".gitignore",
+  "dev-server.js",
   "server.js",
   "package.json",
   "package-lock.json",

@@ -29,7 +29,7 @@ lib/store.js            # pedidos + trava de idempotência (KV opcional)
 lib/pix.js              # handlers create/status
 lib/webhook.js          # handler webhook
 lib/http.js, lib/validate.js
-server.js               # servidor local de desenvolvimento
+dev-server.js           # servidor local de desenvolvimento (não vai pra Vercel)
 ```
 
 ## Variáveis de ambiente
@@ -57,7 +57,7 @@ Configure na Vercel (Project → Settings → Environment Variables) e no `.env`
 ## Rodando local
 
 ```bash
-node server.js
+node dev-server.js
 # http://localhost:3000
 ```
 
