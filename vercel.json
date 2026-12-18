@@ -5,6 +5,10 @@
   "functions": {
     "api/**/*.js": {
       "maxDuration": 30
+    },
+    "server.js": {
+      "maxDuration": 30,
+      "includeFiles": "{index.html,css/**,js/**,assets/**,media/**}"
     }
   },
   "headers": [
