@@ -65,12 +65,16 @@ function serveStatic(req, res, urlPath) {
     return sendJson(res, 404, { ok: false, error: "NOT_FOUND" });
   }
 
-  const file = path.resolve(CONFIG.root, clean);
+  let file = path.resolve(CONFIG.root, clean);
   if (file !== CONFIG.root && !file.startsWith(CONFIG.root + path.sep)) {
     return sendJson(res, 404, { ok: false, error: "NOT_FOUND" });
   }
 
-  const ext = path.extname(file).toLowerCase();
+  let ext = path.extname(file).toLowerCase();
+  if (!ext) {
+    file += ".html";
+    ext = ".html";
+  }
   const type = MIME[ext];
   if (!type) return sendJson(res, 404, { ok: false, error: "NOT_FOUND" });
 

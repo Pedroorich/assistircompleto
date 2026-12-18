@@ -15,7 +15,7 @@ const CONFIG = {
   bumpPrice: 17.9,
   bumpTotal: 27.9,
   watchaUrl: "https://watcha.one/",
-  watchaPage: "/watcha.html",
+  watchaPage: "/watcha",
 };
 
 (function () {
