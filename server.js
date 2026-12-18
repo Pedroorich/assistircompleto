@@ -79,9 +79,34 @@ function serveStatic(req, res, urlPath) {
       return sendJson(res, 404, { ok: false, error: "NOT_FOUND" });
     }
 
+    const range = req.headers.range;
+    if (range && /^bytes=/.test(range)) {
+      const parts = range.replace(/bytes=/, "").split("-");
+      const start = Math.max(0, parseInt(parts[0], 10) || 0);
+      const end = parts[1] ? Math.min(parseInt(parts[1], 10), stat.size - 1) : stat.size - 1;
+
+      if (start >= stat.size || end < start) {
+        res.writeHead(416, { "Content-Range": "bytes */" + stat.size });
+        return res.end();
+      }
+
+      res.writeHead(206, {
+        "Content-Type": type,
+        "Content-Range": "bytes " + start + "-" + end + "/" + stat.size,
+        "Accept-Ranges": "bytes",
+        "Content-Length": end - start + 1,
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600",
+      });
+
+      if (req.method === "HEAD") return res.end();
+      return fs.createReadStream(file, { start, end }).pipe(res);
+    }
+
     res.writeHead(200, {
       "Content-Type": type,
       "Content-Length": stat.size,
+      "Accept-Ranges": "bytes",
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600",
     });
