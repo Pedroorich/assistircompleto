@@ -2,3 +2,8 @@
 data/
 node_modules/
 *.log
+
+# vídeo original (fora do deploy — o comprimido é media/vsl.mp4)
+video site/
+*.MOV
+*.mov
