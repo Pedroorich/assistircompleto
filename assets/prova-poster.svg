@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#1f9e58" stop-opacity=".55"/>
+      <stop offset="55%" stop-color="#0a3a1e" stop-opacity=".25"/>
+      <stop offset="100%" stop-color="#050806" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9ffdd"/>
+      <stop offset="45%" stop-color="#3bf08a"/>
+      <stop offset="100%" stop-color="#0d9d4f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2ee87a" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#2ee87a" stop-opacity=".8"/>
+      <stop offset="100%" stop-color="#2ee87a" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse">
+      <path d="M 90 0 L 0 0 0 90" fill="none" stroke="#9dffc0" stroke-opacity=".06" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="1920" fill="#050806"/>
+  <rect width="1080" height="1920" fill="url(#grid)"/>
+  <rect width="1080" height="1920" fill="url(#glow)"/>
+
+  <text x="540" y="1010" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="330" fill="none" stroke="#2ee87a" stroke-opacity=".08" stroke-width="3" letter-spacing="-6">DOOM</text>
+
+  <!-- top badge -->
+  <g transform="translate(540 170)">
+    <rect x="-250" y="-44" width="500" height="88" rx="44" fill="#0b1f13" stroke="#2ee87a" stroke-opacity=".45" stroke-width="3"/>
+    <circle cx="-196" cy="0" r="14" fill="#2ee87a"/>
+    <text x="18" y="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="38" letter-spacing="8" fill="#d9f7e4">PROVA REAL</text>
+  </g>
+
+  <!-- play button -->
+  <g transform="translate(540 760)">
+    <circle r="190" fill="#07120b" fill-opacity=".72" stroke="#2ee87a" stroke-opacity=".35" stroke-width="4"/>
+    <circle r="150" fill="#0d2417" stroke="#2ee87a" stroke-opacity=".65" stroke-width="3"/>
+    <circle r="150" fill="none" stroke="#2ee87a" stroke-opacity=".2" stroke-width="18"/>
+    <path d="M -40 -70 L 95 0 L -40 70 Z" fill="url(#green)"/>
+  </g>
+
+  <!-- title -->
+  <text x="540" y="1180" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="54" letter-spacing="16" fill="#cfe6d8">VINGADORES:</text>
+  <text x="540" y="1318" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="168" fill="url(#green)" letter-spacing="2">DOOMSDAY</text>
+
+  <rect x="180" y="1382" width="720" height="4" fill="url(#line)"/>
+
+  <text x="540" y="1478" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="44" fill="#9fc4ae">Filme completo • Dublado em Português</text>
+
+  <!-- bottom pill -->
+  <g transform="translate(540 1660)">
+    <rect x="-300" y="-52" width="600" height="104" rx="52" fill="#0b1f13" stroke="#2ee87a" stroke-opacity=".4" stroke-width="3"/>
+    <text x="0" y="14" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="36" letter-spacing="6" fill="#d9f7e4">APERTE O PLAY E VEJA</text>
+  </g>
+
+  <text x="540" y="1820" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="28" fill="#5f7d6b">acesso real • gravação de tela</text>
+</svg>
