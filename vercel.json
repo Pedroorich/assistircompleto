@@ -8,7 +8,7 @@
     },
     "server.js": {
       "maxDuration": 30,
-      "includeFiles": "{index.html,css/**,js/**,assets/**,media/**}"
+      "includeFiles": "{index.html,watcha.html,css/**,js/**,assets/**,media/**}"
     }
   },
   "headers": [

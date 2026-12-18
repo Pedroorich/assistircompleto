@@ -11,6 +11,11 @@ const CONFIG = {
   whatsappUrl:
     "https://wa.me/5511950215035?text=Oi%20acabei%20de%20comprar%20o%20acesso%20do%20filme%2C%20me%20passa%20o%20link%20para%20eu%20assistir",
   productId: "doomsday-acesso",
+  basePrice: 10.0,
+  bumpPrice: 17.9,
+  bumpTotal: 27.9,
+  watchaUrl: "https://watcha.one/",
+  watchaPage: "/watcha.html",
 };
 
 (function () {
@@ -534,7 +539,79 @@ const CONFIG = {
     const label = $("#submitLabel");
     if (!btn || !label) return;
     btn.disabled = on;
-    label.textContent = on ? "GERANDO SEU PIX..." : "GERAR PIX DE R$10";
+    label.textContent = on
+      ? "GERANDO SEU PIX..."
+      : "GERAR PIX DE " + (bumpSelected() ? "R$27,90" : "R$10");
+  }
+
+  /* ---------- orderbump ---------- */
+  function bumpSelected() {
+    const box = $("#bumpCheck");
+    return Boolean(box && box.checked);
+  }
+
+  function currentAmount() {
+    return bumpSelected() ? CONFIG.bumpTotal : CONFIG.basePrice;
+  }
+
+  function updateOrderUI() {
+    const on = bumpSelected();
+    const wrap = $("#orderBump");
+    if (wrap) wrap.classList.toggle("is-checked", on);
+
+    const total = $("#orderTotal");
+    if (total) total.hidden = !on;
+
+    const formSub = $("#formSub");
+    if (formSub) {
+      formSub.textContent = on
+        ? "Preencha seus dados para gerar o Pix de R$27,90 (filme + Watcha 4K). A liberação é automática após o pagamento."
+        : "Preencha seus dados para gerar o Pix de R$10. A liberação é automática após o pagamento.";
+    }
+
+    const priceTag = $("#modalPrice");
+    if (priceTag) priceTag.textContent = on ? "R$27,90" : "R$10";
+
+    if (!checkout.submitting) {
+      const label = $("#submitLabel");
+      if (label) label.textContent = on ? "GERAR PIX DE R$27,90" : "GERAR PIX DE R$10";
+    }
+  }
+
+  function updatePixUI(withBump) {
+    const title = $("#pixTitle");
+    if (title) {
+      title.textContent = withBump
+        ? "Pague R$27,90 no Pix para liberar"
+        : "Pague R$10 no Pix para liberar";
+    }
+    const summary = $("#pixSummary");
+    if (summary) summary.hidden = !withBump;
+  }
+
+  function updateSuccessUI(withBump, target) {
+    const title = $("#successTitle");
+    const sub = $("#successSub");
+    const label = $("#successLabel");
+
+    if (withBump) {
+      if (title) title.textContent = "Pagamento confirmado — combo liberado!";
+      if (sub) {
+        sub.textContent =
+          "Na próxima tela você copia e salva o link do Watcha 4K e depois recebe o link do filme no WhatsApp. Te levando pra lá…";
+      }
+      if (label) label.textContent = "ABRIR MINHA PÁGINA DE ACESSO";
+    } else {
+      if (title) title.textContent = "Pagamento confirmado!";
+      if (sub) {
+        sub.textContent =
+          "Agora é só chamar no WhatsApp para receber o link do filme e começar a assistir. Estamos te redirecionando…";
+      }
+      if (label) label.textContent = "RECEBER O LINK NO WHATSAPP";
+    }
+
+    const link = $("#successLink");
+    if (link) link.setAttribute("href", target);
   }
 
   /* ---------- QR ---------- */
@@ -644,7 +721,7 @@ const CONFIG = {
     checkout.pollTimer = window.setTimeout(pollStatus, CONFIG.pollInterval);
   }
 
-  function firePurchase(eventId) {
+  function firePurchase(eventId, value) {
     if (checkout.purchaseFired) return;
     checkout.purchaseFired = true;
 
@@ -657,7 +734,7 @@ const CONFIG = {
     track(
       "Purchase",
       {
-        value: 10.0,
+        value: Number(value) || CONFIG.basePrice,
         currency: "BRL",
         content_type: "product",
         content_ids: [CONFIG.productId],
@@ -667,7 +744,7 @@ const CONFIG = {
     );
   }
 
-  function redirectToWhatsApp(url) {
+  function redirectTo(url) {
     const target = url || CONFIG.whatsappUrl;
     const link = $("#successLink");
     if (link) link.setAttribute("href", target);
@@ -693,10 +770,15 @@ const CONFIG = {
 
         const eventId =
           (checkout.order && checkout.order.purchaseEventId) || data.purchaseEventId || transactionId;
-        firePurchase(eventId);
+        const amount = Number(data.amount || (checkout.order && checkout.order.amount) || CONFIG.basePrice);
+        firePurchase(eventId, amount);
 
+        const withBump = Boolean((checkout.order && checkout.order.withBump) || data.withBump);
+        const target = withBump ? CONFIG.watchaPage : data.redirectUrl || CONFIG.whatsappUrl;
+
+        updateSuccessUI(withBump, target);
         setStep("success");
-        redirectToWhatsApp(data.redirectUrl);
+        redirectTo(target);
         return;
       }
 
@@ -723,6 +805,8 @@ const CONFIG = {
   function showPixStep(order, pix) {
     checkout.order = order;
     savePending();
+
+    updatePixUI(Boolean(order.withBump));
 
     const codeInput = $("#pixCode");
     if (codeInput) codeInput.value = order.code || "";
@@ -769,6 +853,7 @@ const CONFIG = {
     clearFormError();
     setSubmitting(true);
 
+    const withBump = bumpSelected();
     const tracking = freshTracking();
     const purchaseEventId = makePurchaseEventId();
 
@@ -780,6 +865,7 @@ const CONFIG = {
           name: nameEl.value.trim(),
           email: emailEl.value.trim(),
           phone: phoneEl.value,
+          withBump,
           fbp: tracking.fbp,
           fbc: tracking.fbc,
           fbclid: tracking.fbclid,
@@ -810,10 +896,12 @@ const CONFIG = {
         base64: data.pix && data.pix.base64 ? data.pix.base64 : null,
         image: data.pix && data.pix.image ? data.pix.image : null,
         expiresAt: data.expiresAt,
+        amount: Number(data.amount || currentAmount()),
+        withBump: Boolean(data.withBump),
       };
 
       track("AddPaymentInfo", {
-        value: 10.0,
+        value: order.amount,
         currency: "BRL",
         content_type: "product",
         content_ids: [CONFIG.productId],
@@ -952,6 +1040,10 @@ const CONFIG = {
 
     const phoneEl = $("#fPhone");
     if (phoneEl) phoneEl.addEventListener("input", () => (phoneEl.value = maskPhone(phoneEl.value)));
+
+    const bumpCheck = $("#bumpCheck");
+    if (bumpCheck) bumpCheck.addEventListener("change", updateOrderUI);
+    updateOrderUI();
 
     const copyBtn = $("#copyBtn");
     if (copyBtn) copyBtn.addEventListener("click", copyPixCode);

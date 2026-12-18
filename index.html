@@ -558,7 +558,7 @@
             <strong id="modalTitle">Vingadores: Doomsday</strong>
             <small>Acesso completo • Dublado em PT-BR</small>
           </div>
-          <div class="modal-price">R$10</div>
+          <div class="modal-price" id="modalPrice">R$10</div>
         </div>
       </div>
 
@@ -566,7 +566,7 @@
         <!-- STEP 1: FORM -->
         <section class="mstep-panel" data-step="form">
           <h3 class="mp-title">Falta pouco para você assistir</h3>
-          <p class="mp-sub">Preencha seus dados para gerar o Pix de R$10. A liberação é automática após o pagamento.</p>
+          <p class="mp-sub" id="formSub">Preencha seus dados para gerar o Pix de R$10. A liberação é automática após o pagamento.</p>
 
           <form id="pixForm" novalidate>
             <div class="field">
@@ -593,6 +593,24 @@
               </div>
             </div>
 
+            <label class="orderbump" id="orderBump" for="bumpCheck">
+              <input type="checkbox" id="bumpCheck" class="ob-input">
+              <span class="ob-check" aria-hidden="true">
+                <svg class="ic"><use href="#i-check"/></svg>
+              </span>
+              <span class="ob-body">
+                <span class="ob-tag"><svg class="ic"><use href="#i-fire"/></svg> OFERTA EXCLUSIVA — SÓ AGORA</span>
+                <strong class="ob-title">Adicione o Watcha por mais R$17,90</strong>
+                <span class="ob-desc">Acesso a um site com <b>filmes, séries, animes e doramas completos em 4K</b> — e <b>sem nenhum tipo de anúncio</b>.</span>
+                <span class="ob-price">Filme R$10 + Watcha <b>+ R$17,90</b> = <strong>R$27,90</strong></span>
+              </span>
+            </label>
+
+            <div class="order-total" id="orderTotal" hidden>
+              <span>Total a pagar no Pix</span>
+              <strong id="orderTotalValue">R$27,90</strong>
+            </div>
+
             <p class="form-error" id="formError" role="alert" hidden></p>
 
             <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
@@ -609,8 +627,14 @@
 
         <!-- STEP 2: PIX -->
         <section class="mstep-panel" data-step="pix" hidden>
-          <h3 class="mp-title">Pague R$10 no Pix para liberar</h3>
+          <h3 class="mp-title" id="pixTitle">Pague R$10 no Pix para liberar</h3>
           <p class="mp-sub">Abra o app do seu banco, escolha pagar com Pix e use o QR Code ou o copia e cola.</p>
+
+          <div class="pix-summary" id="pixSummary" hidden>
+            <div><span>Vingadores: Doomsday</span><b>R$10,00</b></div>
+            <div><span>Orderbump Watcha 4K</span><b>R$17,90</b></div>
+            <div class="pix-summary-total"><span>Total</span><b>R$27,90</b></div>
+          </div>
 
           <div class="pix-timer">
             <svg class="ic"><use href="#i-clock"/></svg>
@@ -641,11 +665,11 @@
         <!-- STEP 3: SUCCESS -->
         <section class="mstep-panel mstep-success" data-step="success" hidden>
           <div class="success-icon"><svg class="ic"><use href="#i-check-circle"/></svg></div>
-          <h3 class="mp-title">Pagamento confirmado!</h3>
-          <p class="mp-sub">Agora é só chamar no WhatsApp para receber o link do filme e começar a assistir. Estamos te redirecionando…</p>
+          <h3 class="mp-title" id="successTitle">Pagamento confirmado!</h3>
+          <p class="mp-sub" id="successSub">Agora é só chamar no WhatsApp para receber o link do filme e começar a assistir. Estamos te redirecionando…</p>
           <a href="#" class="btn btn-primary btn-block" id="successLink">
             <svg class="ic"><use href="#i-play"/></svg>
-            RECEBER O LINK NO WHATSAPP
+            <span id="successLabel">RECEBER O LINK NO WHATSAPP</span>
           </a>
           <p class="pix-hint">Se a página não abrir sozinha, toque no botão acima.</p>
         </section>
