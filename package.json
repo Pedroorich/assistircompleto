@@ -2,7 +2,7 @@
   "name": "doomsday-checkout",
   "version": "2.0.2",
   "private": true,
-  "description": "Landing page + checkout PIX DuckOficial + Meta Pixel/CAPI — Vingadores: Doomsday",
+  "description": "Landing page + checkout PIX Lezty Pay + Meta Pixel/CAPI — Vingadores: Doomsday",
   "main": "server.js",
   "engines": {
     "node": ">=20"
@@ -10,5 +10,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.5"
   }
 }

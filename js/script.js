@@ -1085,7 +1085,7 @@ const CONFIG = {
         "<h3>Como usamos</h3>" +
         "<p>Os dados são usados para gerar a cobrança Pix, confirmar o pagamento, entregar o acesso via WhatsApp e mensurar campanhas de marketing. Não vendemos dados pessoais.</p>" +
         "<h3>Compartilhamento</h3>" +
-        "<p>Compartilhamos apenas o necessário com o gateway de pagamento (DuckOficial) e com a Meta Platforms para eventos de conversão (Pixel e Conversions API), sempre com dados pessoais criptografados quando exigido pela plataforma.</p>" +
+        "<p>Compartilhamos apenas o necessário com o gateway de pagamento (Lezty Pay) e com a Meta Platforms para eventos de conversão (Pixel e Conversions API), sempre com dados pessoais criptografados quando exigido pela plataforma.</p>" +
         "<h3>Seus direitos (LGPD)</h3>" +
         "<p>Você pode solicitar acesso, correção ou exclusão dos seus dados entrando em contato pelo WhatsApp de suporte. Responderemos em até 15 dias.</p>" +
         "<h3>Cookies</h3>" +

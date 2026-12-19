@@ -9,12 +9,20 @@
     "server.js": {
       "maxDuration": 30,
       "includeFiles": "{index.html,watcha.html,css/**,js/**,assets/**,media/**}"
+    },
+    "api/**/*.mjs": {
+      "maxDuration": 30
     }
   },
   "headers": [
     {
       "source": "/api/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }

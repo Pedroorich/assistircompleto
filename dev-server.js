@@ -12,8 +12,8 @@ const path = require("path");
 
 const CONFIG = require("./lib/config");
 const { handleCreate, handleStatus } = require("./lib/pix");
-const { handleDuckWebhook } = require("./lib/webhook");
-const { sendJson } = require("./lib/http");
+const { handleLeztyWebhook } = require("./lib/webhook");
+const { sendJson, readRawBody } = require("./lib/http");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -126,11 +126,35 @@ const server = http.createServer(async (req, res) => {
   try {
     if (url.pathname === "/api/pix/create") return await handleCreate(req, res);
     if (url.pathname === "/api/pix/status") return await handleStatus(req, res);
-    if (url.pathname === "/api/webhooks/duck") return await handleDuckWebhook(req, res);
+    if (url.pathname === "/api/webhooks/lezty") {
+      let rawBody = Buffer.alloc(0);
+      if (req.method === "POST") {
+        try {
+          rawBody = await readRawBody(req, 256 * 1024);
+        } catch (err) {
+          if (err.message === "PAYLOAD_TOO_LARGE") {
+            return sendJson(res, 413, { ok: false, error: "PAYLOAD_TOO_LARGE" });
+          }
+          throw err;
+        }
+      }
+      const result = await handleLeztyWebhook({
+        method: req.method,
+        headers: req.headers,
+        rawBody,
+      });
+      return sendJson(res, result.status, result.body);
+    }
 
     if (url.pathname === "/api/health") {
+      const key = CONFIG.leztyApiKey || "";
+      const mode = key.startsWith("sk_test_") ? "test" : key.startsWith("sk_live_") ? "live" : "unconfigured";
       return sendJson(res, 200, {
         ok: true,
+        gateway: "lezty",
+        gatewayConfigured: Boolean(key),
+        gatewayMode: mode,
+        webhookSecret: Boolean(CONFIG.leztyWebhookSecret || CONFIG.leztyWebhookSecretPrevious),
         metaCapi: Boolean(CONFIG.metaCapiToken),
         pixel: CONFIG.metaPixelId,
       });
@@ -148,10 +172,20 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(CONFIG.port, () => {
+  const key = CONFIG.leztyApiKey || "";
+  const gatewayStatus = key.startsWith("sk_test_")
+    ? "modo teste"
+    : key.startsWith("sk_live_")
+      ? "modo produção"
+      : key
+        ? "chave configurada"
+        : "LEZTY_API_KEY ausente";
   console.log("=================================================");
   console.log("  DOOMSDAY — dev server");
   console.log("  Site:   http://localhost:" + CONFIG.port);
   console.log("  Pixel:  " + CONFIG.metaPixelId);
+  console.log("  Gateway: Lezty Pay (" + gatewayStatus + ")");
+  console.log("  Webhook: " + (CONFIG.leztyWebhookSecret ? "segredo configurado" : "LEZTY_WEBHOOK_SECRET ausente"));
   console.log("  CAPI:   " + (CONFIG.metaCapiToken ? "token configurado" : "META_CAPI_TOKEN ausente"));
   console.log("  KV:     " + (CONFIG.kvUrl ? "configurado" : "memória local"));
   console.log("=================================================");
